@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProductService.Protos";
+
+package product;
+
+service ProductRpc {
+  rpc GetProductById (ProductRequest) returns (ProductReply);
+}
+
+message ProductRequest {
+  int32 id = 1;
+}
+
+message ProductReply {
+  int32 id = 1;
+  string name = 2;
+  double price = 3;
+  bool isAvailable = 4;
+}
+
